@@ -30,6 +30,20 @@ class _HomePageState extends State<Category_Screen> {
   void initState() {
     super.initState();
     _fetchCategories();
+    debugLogBooks();
+  }
+
+  Future<void> debugLogBooks() async {
+    final snap = await FirebaseFirestore.instance
+        .collection('books') // use your real collection name
+        .limit(5)
+        .get();
+
+    final books = snap.docs.map((doc) => Book.fromDoc(doc)).toList();
+
+    for (final book in books) {
+      book.debugLog(); // will print all important fields
+    }
   }
 
   void _fetchCategories() async {
